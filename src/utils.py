@@ -38,7 +38,7 @@ def filter_vacancies_by_keyword(vacancies: List[Vacancy], keyword: str) -> List[
     keyword = keyword.strip().lower()
     return [
         v for v in vacancies
-        if keyword in v.title.lower() or keyword in v.description.lower()
+        if keyword in v.name.lower() or keyword in v.description.lower()
     ]
 
 

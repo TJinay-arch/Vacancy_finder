@@ -52,7 +52,7 @@ def user_interaction():
                     # Экранирование возможных None значений
                     salary = vac.salary or "Не указана"
                     desc_preview = (vac.description[:100] + "...") if vac.description else "Описание отсутствует"
-                    print(f"\n{i}. {vac.title}")
+                    print(f"\n{i}. {vac.name}")
                     print(f"   URL: {vac.url}")
                     print(f"   Зарплата: {salary}")
                     print(f"   Описание: {desc_preview}")
@@ -82,7 +82,7 @@ def user_interaction():
                 print(f"\n🔝 Топ-{n} вакансий по зарплате:")
                 for i, vac in enumerate(top_vacancies, 1):
                     salary = vac.salary or "Не указана"
-                    print(f"{i}. {vac.title}")
+                    print(f"{i}. {vac.name}")
                     print(f"   Зарплата: {salary}")
                     print(f"   URL: {vac.url}")
 
@@ -98,7 +98,7 @@ def user_interaction():
                 if filtered:
                     for i, vac in enumerate(filtered, 1):
                         salary = vac.salary or "Не указана"
-                        print(f"{i}. {vac.title}")
+                        print(f"{i}. {vac.name}")
                         print(f"   Зарплата: {salary}")
                         print(f"   URL: {vac.url}")
                 else:

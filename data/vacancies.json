@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Стажер-разработчик",
+    "url": "https://api.hh.ru/vacancies/128135802?host=hh.ru",
+    "salary": "150000 - 250000 KZT",
+    "description": ""
+  },
+  {
+    "name": "O Разработчик Python (Middle)",
+    "url": "https://api.hh.ru/vacancies/128682868?host=hh.ru",
+    "salary": "Зарплата не указана",
+    "description": ""
+  },
+  {
+    "name": "Младший аналитик",
+    "url": "https://api.hh.ru/vacancies/128535638?host=hh.ru",
+    "salary": "до 80000 RUR",
+    "description": ""
+  },
+  {
+    "name": "ИТ-сорсер",
+    "url": "https://api.hh.ru/vacancies/128661653?host=hh.ru",
+    "salary": "Зарплата не указана",
+    "description": ""
+  },
+  {
+    "name": "Верстальщик HTML/CSS",
+    "url": "https://api.hh.ru/vacancies/128507494?host=hh.ru",
+    "salary": "72 - 72 RUR",
+    "description": ""
+  },
+  {
+    "name": "Desktop-разработчик (Разработчик C++)",
+    "url": "https://api.hh.ru/vacancies/128616346?host=hh.ru",
+    "salary": "Зарплата не указана",
+    "description": ""
+  },
+  {
+    "name": "Разработчик C++",
+    "url": "https://api.hh.ru/vacancies/128636278?host=hh.ru",
+    "salary": "Зарплата не указана",
+    "description": ""
+  },
+  {
+    "name": "Бэкэнд разработчик",
+    "url": "https://api.hh.ru/vacancies/128664658?host=hh.ru",
+    "salary": "450000 - 550000 KZT",
+    "description": ""
+  },
+  {
+    "name": "Разработчик C++/QT",
+    "url": "https://api.hh.ru/vacancies/128614499?host=hh.ru",
+    "salary": "Зарплата не указана",
+    "description": ""
+  },
+  {
+    "name": "Программист-разработчик Unreal Engine (Blueprints)",
+    "url": "https://api.hh.ru/vacancies/128390962?host=hh.ru",
+    "salary": "до 100000 RUR",
+    "description": ""
+  }
+]

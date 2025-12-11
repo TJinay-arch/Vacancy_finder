@@ -29,7 +29,10 @@ def test_add_vacancy_saves_data(storage: JSONStorage, sample_vacancy: Vacancy, s
         data = json.load(f)
 
     assert len(data) == 1
-    assert data[0] == sample_vacancy_data
+    saved_salary = data[0]["salary"]
+    expected_salary = "150000 - 200000 RUR"
+    assert saved_salary == expected_salary
+    assert data[0]["name"] == sample_vacancy_data["name"]
 
 
 def test_add_vacancy_does_not_add_duplicates_by_url(storage: JSONStorage, sample_vacancy: Vacancy) -> None:
@@ -52,13 +55,13 @@ def test_get_vacancies_returns_all_if_no_filters(storage: JSONStorage, sample_va
         assert all(isinstance(v, Vacancy) for v in vacancies)
 
 
-def test_get_vacancies_filters_by_keyword_in_title(storage: JSONStorage, sample_vacancy_data: Dict[str, Any], mock_file_data: List[Dict[str, Any]]) -> None:
+def test_get_vacancies_filters_by_keyword_in_name(storage: JSONStorage, sample_vacancy_data: Dict[str, Any], mock_file_data: List[Dict[str, Any]]) -> None:
     """Тест: фильтрация по ключевому слову в названии."""
     keyword = "тестировщик"
     with patch("builtins.open", mock_open(read_data=json.dumps(mock_file_data))):
         vacancies = storage.get_vacancies(keyword=keyword)
         assert len(vacancies) == 1
-        assert keyword.lower() in vacancies[0].title.lower()
+        assert keyword.lower() in vacancies[0].name.lower()
 
 
 def test_get_vacancies_filters_by_keyword_in_description(storage: JSONStorage, sample_vacancy_data: Dict[str, Any], mock_file_data: List[Dict[str, Any]]) -> None:
@@ -73,21 +76,21 @@ def test_get_vacancies_filters_by_keyword_in_description(storage: JSONStorage, s
 def test_get_vacancies_filters_by_min_salary(storage: JSONStorage, sample_vacancy_data: Dict[str, Any], mock_file_data: List[Dict[str, Any]]) -> None:
     """Тест: фильтрация по минимальной зарплате."""
     mock_data = [
-        {**sample_vacancy_data, "salary": "80000"},
-        {**sample_vacancy_data, "title": "Senior", "salary": "150000"}
+        {**sample_vacancy_data, "salary": {"from": 90000, "currency": "RUR"}},
+        {**sample_vacancy_data, "name": "Senior", "salary": {"from": 150000, "currency": "RUR"}}
     ]
     with patch("builtins.open", mock_open(read_data=json.dumps(mock_data))):
         vacancies = storage.get_vacancies(min_salary=100000)
         assert len(vacancies) == 1
-        assert vacancies[0].title == "Senior"
+        assert vacancies[0].name == "Senior"
 
 
-def test_get_vacancies_filters_by_title_substring(storage: JSONStorage, sample_vacancy_data: Dict[str, Any], mock_file_data: List[Dict[str, Any]]) -> None:
+def test_get_vacancies_filters_by_name_substring(storage: JSONStorage, sample_vacancy_data: Dict[str, Any], mock_file_data: List[Dict[str, Any]]) -> None:
     """Тест: фильтрация по подстроке в названии."""
     with patch("builtins.open", mock_open(read_data=json.dumps(mock_file_data))):
-        vacancies = storage.get_vacancies(title="разработчик")
+        vacancies = storage.get_vacancies(name="разработчик")
         assert len(vacancies) == 1
-        assert "разработчик" in vacancies[0].title.lower()
+        assert "разработчик" in vacancies[0].name.lower()
 
 
 def test_delete_vacancy_removes_by_url(storage: JSONStorage, sample_vacancy: Vacancy, sample_vacancy_data: Dict[str, Any]) -> None:

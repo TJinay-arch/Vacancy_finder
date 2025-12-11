@@ -28,8 +28,8 @@ def sample_response_data():
     """Фикстура с примером ответа от API."""
     return {
         "items": [
-            {"id": "1", "name": "Разработчик", "salary": "100000", "url": "https://hh.ru/vacancy/1"},
-            {"id": "2", "name": "Тестировщик", "salary": "80000", "url": "https://hh.ru/vacancy/2"},
+            {"id": "1", "name": "Разработчик", "salary": {"from": 100000, "to": 300000, "currency": "RUR"}, "url": "https://hh.ru/vacancy/1"},
+            {"id": "2", "name": "Тестировщик", "salary": {"from": 80000, "to": 120000, "currency": "RUR"}, "url": "https://hh.ru/vacancy/2"},
         ],
         "found": 2,
         "pages": 1
@@ -42,10 +42,10 @@ def sample_response_data():
 def sample_vacancy_data() -> Dict[str, Any]:
     """Фикстура: пример данных вакансии."""
     return {
-        "title": "Разработчик Python",
+        "name": "Разработчик Python",
         "url": "https://hh.ru/vacancy/1",
-        "salary": "100 000",
-        "description": "Разработка на Python"
+        "salary": {"from": 150000, "to": 200000, "currency": "RUR"},
+        "description": "Опыт от 3 лет"
     }
 
 
@@ -67,7 +67,7 @@ def mock_file_data(sample_vacancy_data: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Фикстура: пример данных, сохранённых в файле."""
     return [
         sample_vacancy_data,
-        {**sample_vacancy_data, "title": "Тестировщик", "url": "https://hh.ru/vacancy/2"}
+        {**sample_vacancy_data, "name": "Тестировщик", "url": "https://hh.ru/vacancy/2"}
     ]
 
 #Фикстура для тестов в utils.py
@@ -75,11 +75,11 @@ def mock_file_data(sample_vacancy_data: Dict[str, Any]) -> List[Dict[str, Any]]:
 def sample_vacancies() -> List[Vacancy]:
     """Фикстура: список вакансий для тестов."""
     return [
-        Vacancy(title="A", url="url1", salary="100000"),
-        Vacancy(title="B", url="url2", salary="150000"),
-        Vacancy(title="C", url="url3", salary="50000"),
-        Vacancy(title="D", url="url4", salary="Зарплата не указана"),
-        Vacancy(title="E", url="url5", salary="до 80000"),
-        Vacancy(title="F", url="url6", salary="от 120000"),
-        Vacancy(title="G", url="url7", salary="100000 - 200000"),
+        Vacancy(name="A", url="url1", salary={"from": 100000, "currency": "RUR"}),
+        Vacancy(name="B", url="url2", salary={"from": 100000, "to": 200000, "currency": "RUR"}),
+        Vacancy(name="C", url="url3", salary={"to": 50000, "currency": "RUR"}),
+        Vacancy(name="D", url="url4", salary="Зарплата не указана"),
+        Vacancy(name="E", url="url5", salary={"to": 80000, "currency": "RUR"}),
+        Vacancy(name="F", url="url6", salary={"from": 120000, "currency": "RUR"}),
+        Vacancy(name="G", url="url7", salary={"from": 70000, "currency": "RUR"}),
     ]

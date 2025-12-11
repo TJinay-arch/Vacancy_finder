@@ -84,21 +84,21 @@ class JSONStorage(Storage):
         Поддерживаемые фильтры:
         - keyword: ищет в названии и описании (без учёта регистра)
         - min_salary: минимальная зарплата (включительно)
-        - title: фильтр по точному или частичному совпадению названия
+        - name: фильтр по точному или частичному совпадению названия
         """
         data = self._load_data()
         result: List[Vacancy] = []
 
         keyword = filters.get("keyword", "").lower()
         min_salary = filters.get("min_salary", float("-inf"))
-        title_filter = filters.get("title", "").lower()
+        name_filter = filters.get("name", "").lower()
 
         for item in data:
             vacancy = Vacancy.from_dict(item)
 
             # Фильтр по ключевому слову в названии или описании
             if keyword:
-                if (keyword not in vacancy.title.lower() and
+                if (keyword not in vacancy.name.lower() and
                         keyword not in vacancy.description.lower()):
                     continue
 
@@ -107,7 +107,7 @@ class JSONStorage(Storage):
                 continue
 
             # Фильтр по названию
-            if title_filter and title_filter not in vacancy.title.lower():
+            if name_filter and name_filter not in vacancy.name.lower():
                 continue
 
             result.append(vacancy)

@@ -5,22 +5,22 @@ import re
 class Vacancy:
     """Модель вакансии с валидацией и сравнением по зарплате."""
 
-    __slots__ = ("_title", "_url", "_salary", "_description")
+    __slots__ = ("_name", "_url", "_salary", "_description")
 
     def __init__(
             self,
-            title: str,
+            name: str,
             url: str,
-            salary: Optional[str] = None,
+            salary: Dict[str, int] | str = None,
             description: Optional[str] = None
     ):
-        self._title = self._validate_title(title)
+        self._name = self._validate_name(name)
         self._url = self._validate_url(url)  # Теперь принимает любые строки
         self._salary = self._validate_salary(salary)
         self._description = description or ""
 
     @staticmethod
-    def _validate_title(value: str) -> str:
+    def _validate_name(value: str) -> str:
         if not value or not value.strip():
             raise ValueError("Название вакансии не может быть пустым")
         return value.strip()
@@ -32,14 +32,31 @@ class Vacancy:
         return value.strip()
 
     @staticmethod
-    def _validate_salary(value: Optional[str]) -> str:
-        if value is None or not value.strip():
+    def _validate_salary(value: Dict[str, Any]) -> str:
+        if not value:
             return "Зарплата не указана"
-        return value.strip()
+
+        if isinstance(value, str):
+            if not value.strip():
+                return "Зарплата не указана"
+
+        if isinstance(value, dict):
+            salary_from = value.get("from")
+            salary_to = value.get("to")
+            currency = value.get("currency", "")
+
+            if salary_from and salary_to:
+                return f"{salary_from} - {salary_to} {currency}"
+            elif salary_from:
+                return f"от {salary_from} {currency}"
+            elif salary_to:
+                return f"до {salary_to} {currency}"
+
+        return "Зарплата не указана"
 
     @property
-    def title(self) -> str:
-        return self._title
+    def name(self) -> str:
+        return self._name
 
     @property
     def url(self) -> str:
@@ -61,7 +78,7 @@ class Vacancy:
         numbers = re.findall(r"\d+", cleaned)
 
         if not numbers:
-            return 0.0  # <-- ЭТОТ БЫЛ ПРОПУЩЕН
+            return 0.0
 
         if "-" in cleaned and len(numbers) >= 2:
             return (float("".join(numbers[0])) + float("".join(numbers[1]))) / 2
@@ -85,16 +102,16 @@ class Vacancy:
 
     def __str__(self) -> str:
         """Человекочитаемое представление вакансии."""
-        return f'"{self._title}" - {self._salary} ({self._url})'
+        return f'"{self._name}" - {self._salary} ({self._url})'
 
     def __repr__(self) -> str:
         """Представление объекта для отладки."""
-        return f"Vacancy(title={self._title!r}, url={self._url!r}, salary={self._salary!r})"
+        return f"Vacancy(name={self._name!r}, url={self._url!r}, salary={self._salary!r})"
 
     def to_dict(self) -> Dict[str, Any]:
         """Преобразовать вакансию в словарь для сохранения."""
         return {
-            "title": self._title,
+            "name": self._name,
             "url": self._url,
             "salary": self._salary,
             "description": self._description
@@ -104,7 +121,7 @@ class Vacancy:
     def from_dict(cls, data: Dict[str, Any]) -> 'Vacancy':
         """Создать вакансию из словаря."""
         return cls(
-            title=data["title"],
+            name=data["name"],
             url=data["url"],
             salary=data.get("salary"),
             description=data.get("description")
